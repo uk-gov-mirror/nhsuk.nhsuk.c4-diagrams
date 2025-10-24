@@ -83,7 +83,7 @@ model {
 
 deployment {
 
-  environment prod 'Production' {
+  environment profileEditorProd 'Production' {
     uk = zone 'UK South' {
       zone profile-editing {
         instanceOf NHSWebsite.azureDataFactoryProfiles

@@ -60,7 +60,7 @@ deployment {
 
 
 
-  environment prod 'Production' {
+  environment wagtailProd 'Production' {
     uk = zone 'UK South' {
       zone wagtail-cms {
 

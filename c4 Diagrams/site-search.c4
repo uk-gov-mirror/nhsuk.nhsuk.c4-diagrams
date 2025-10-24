@@ -93,7 +93,7 @@ model {
 
 deployment {
 
-  environment prod 'Production' {
+  environment siteSearchProd 'Production' {
     uk = zone 'UK South' {
       zone site-search {
         instanceOf NHSWebsite.site-search-ui
