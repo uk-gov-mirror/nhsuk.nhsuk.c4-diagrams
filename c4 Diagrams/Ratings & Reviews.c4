@@ -83,7 +83,7 @@ model {
 
 deployment {
 
-  environment prod 'Production' {
+  environment ratingsReviewsProd 'Production' {
     uk = zone 'UK South' {
       zone reviews {
         instanceOf NHSWebsite.reviews-ui

@@ -25,7 +25,7 @@ model {
 deployment 
 {
 
-  environment prod 'Production' {
+  environment findAServiceProd 'Production' {
     uk = zone 'UK South' {
       zone find-a-service 
       {
