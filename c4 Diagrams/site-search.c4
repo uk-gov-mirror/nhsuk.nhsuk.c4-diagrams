@@ -91,24 +91,6 @@ model {
   }
 }
 
-deployment {
-
-  environment siteSearchProd 'Production' {
-    uk = zone 'UK South' {
-      zone site-search {
-        instanceOf NHSWebsite.site-search-ui
-        instanceOf NHSWebsite.api
-        instanceOf NHSWebsite.azureAnalyticsDB
-        instanceOf NHSWebsite.azureSearch
-        instanceOf NHSWebsite.azureDataFactory
-        instanceOf NHSWebsite.function
-        instanceOf NHSWebsite.azureServiceBus
-        instanceOf NHSWebsite.azureContentDB
-      }
-    }
-  }
-}
-
 views {
 
   view site-search of site-search {

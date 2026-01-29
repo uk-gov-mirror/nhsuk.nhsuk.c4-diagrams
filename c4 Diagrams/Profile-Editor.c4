@@ -81,23 +81,6 @@ model {
   }
 }
 
-deployment {
-
-  environment profileEditorProd 'Production' {
-    uk = zone 'UK South' {
-      zone profile-editing {
-        instanceOf NHSWebsite.azureDataFactoryProfiles
-        instanceOf NHSWebsite.ProfileEditor-API
-        instanceOf NHSWebsite.editor-authentication
-        instanceOf NHSWebsite.azureServiceBusUEC
-        instanceOf NHSWebsite.profile-editor-ui
-   
-       
-      }
-    }
-  }
-}
-
 views {
   view edits of ProfileEditing {
      title 'NHS.UK / System Context - Profile Editor'

@@ -21,21 +21,6 @@ model {
   }
 }
 
-// Deployment model
-deployment 
-{
-
-  environment findAServiceProd 'Production' {
-    uk = zone 'UK South' {
-      zone find-a-service 
-      {
-        instanceOf NHSWebsite.find-a-service-ui
-      }
-    }
-  }
-}
-
-
 views 
 {
 

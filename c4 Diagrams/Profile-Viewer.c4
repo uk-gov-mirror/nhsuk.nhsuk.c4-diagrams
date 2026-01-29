@@ -19,16 +19,6 @@ model {
   }
 }
 
-deployment {
-
-      zone nhsuk-profileviewer-prod {
-        instanceOf NHSWebsite.profile-viewer-ui
-   
-       
-      }
-
-}
-
 views {
   view profiles of ProfileViewer {
      title 'NHS.UK / System Context - Profile Viewer'

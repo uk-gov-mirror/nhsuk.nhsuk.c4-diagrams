@@ -55,25 +55,6 @@ model {
 
 }
 
-// Deployment model
-deployment {
-
-
-
-  environment wagtailProd 'Production' {
-    uk = zone 'UK South' {
-      zone wagtail-cms {
-
-        instanceOf NHSWebsite.nhswebsite-ui
-        instanceOf NHSWebsite.nhswebsite-admin-ui
-        instanceOf nhswebsite-content-api
-      
-      }
-    }
-  }
-}
-
-
 views {
 
 

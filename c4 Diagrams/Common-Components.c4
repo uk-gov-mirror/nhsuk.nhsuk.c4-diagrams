@@ -8,6 +8,14 @@ specification {
   element cloud
   element service
 
+  // Define deployment node kinds
+  deploymentNode node
+  deploymentNode zone
+  deploymentNode environment {
+    style {
+      color gray
+    }
+  }
 }
 model {
 
