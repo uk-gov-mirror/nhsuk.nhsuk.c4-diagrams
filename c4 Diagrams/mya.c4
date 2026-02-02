@@ -1,0 +1,381 @@
+model {
+
+  // External Systems
+  nhsBookingSystem = system 'NHS Booking System' {
+    description 'National Booking Service for NHS appointments'
+    style {
+      shape browser
+    }
+  }
+
+  extend NHSWebsite {
+
+    mya = system 'Manage Your Appointments' {
+      description 'Service for managing NHS appointments - part of the National Booking Service'
+      
+      // Frontend
+      myaWebApp = component 'MYA Web Application' {
+        description 'Linux web application for managing appointments'
+        technology 'App Service (Linux)'
+        link https://github.com/NHSDigital/nbs-appointments-management-service
+        style {
+          icon azure:app-services
+        }
+      }
+
+      myaWebAppPreview = component 'MYA Web App Preview Slot' {
+        description 'Preview deployment slot for testing'
+        technology 'App Service (Linux)'
+        style {
+          icon azure:app-services
+        }
+      }
+
+      // Azure Front Door
+      myaFrontDoor = component 'Azure Front Door' {
+        description 'Global CDN and application delivery network'
+        style {
+          shape browser
+        }
+      }
+
+      // Functions
+      myaFunc = component 'Main Function App' {
+        description 'Core Azure Functions for appointment management'
+        technology 'Azure Functions'
+        style {
+          icon azure:function-apps
+        }
+      }
+
+      myaFuncPreview = component 'Main Function Preview Slot' {
+        description 'Preview slot for main function app'
+        technology 'Azure Functions'
+        style {
+          icon azure:function-apps
+        }
+      }
+
+      myaServiceBusFunc = component 'Service Bus Function' {
+        description 'Azure Function for processing Service Bus messages'
+        technology 'Azure Functions'
+        style {
+          icon azure:function-apps
+        }
+      }
+
+      myaServiceBusFuncPreview = component 'Service Bus Function Preview Slot' {
+        description 'Preview slot for Service Bus function'
+        technology 'Azure Functions'
+        style {
+          icon azure:function-apps
+        }
+      }
+
+      myaHealthFunc = component 'Health Check Function' {
+        description 'Azure Function for health monitoring'
+        technology 'Azure Functions'
+        style {
+          icon azure:function-apps
+        }
+      }
+
+      myaHealthFuncPreview = component 'Health Function Preview Slot' {
+        description 'Preview slot for health function'
+        technology 'Azure Functions'
+        style {
+          icon azure:function-apps
+        }
+      }
+
+      myaTimerFunc = component 'Timer Function' {
+        description 'Azure Function for scheduled tasks'
+        technology 'Azure Functions'
+        style {
+          icon azure:function-apps
+        }
+      }
+
+      myaTimerFuncPreview = component 'Timer Function Preview Slot' {
+        description 'Preview slot for timer function'
+        technology 'Azure Functions'
+        style {
+          icon azure:function-apps
+        }
+      }
+
+      // Storage Accounts
+      myaMainStorage = component 'Main Storage Account' {
+        description 'Primary storage for application data'
+        technology 'StorageV2'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+      myaFuncStorage = component 'Function Storage' {
+        description 'Storage for main function app'
+        technology 'StorageV2'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+      myaServiceBusFuncStorage = component 'Service Bus Function Storage' {
+        description 'Storage for Service Bus function'
+        technology 'StorageV2'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+      myaHealthFuncStorage = component 'Health Function Storage' {
+        description 'Storage for health function'
+        technology 'StorageV2'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+      myaTimerFuncStorage = component 'Timer Function Storage' {
+        description 'Storage for timer function'
+        technology 'StorageV2'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+      myaLeaseStorage = component 'Lease Storage' {
+        description 'Storage for distributed locking'
+        technology 'StorageV2'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+      myaExtractStorage = component 'Extract Storage' {
+        description 'Storage for data extracts'
+        technology 'StorageV2'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+      // Database
+      myaCosmosDB = component 'Cosmos DB' {
+        description 'NoSQL database for appointments data'
+        technology 'GlobalDocumentDB'
+        style {
+          shape storage
+        }
+      }
+
+      // Messaging
+      myaServiceBus = component 'Service Bus' {
+        description 'Message queue for async processing'
+        style {
+          icon azure:azure-service-bus
+          shape queue
+        }
+      }
+
+      // Configuration & Monitoring
+      myaAppConfig = component 'App Configuration' {
+        description 'Centralized configuration management'
+        style {
+          icon azure:app-configuration
+        }
+      }
+
+      myaAppInsights = component 'Application Insights' {
+        description 'Application monitoring and telemetry'
+        style {
+          icon azure:application-insights
+        }
+      }
+
+      myaLogAnalytics = component 'Log Analytics Workspace' {
+        description 'Centralized logging and analytics'
+        style {
+          icon azure:log-analytics-workspaces
+        }
+      }
+
+      // App Service Plans
+      myaWebAppServicePlan = component 'Web App Service Plan' {
+        description 'Linux app service plan for web application'
+        technology 'Linux'
+        style {
+          icon azure:app-service-plans
+        }
+      }
+
+      myaFuncServicePlan = component 'Function App Service Plan' {
+        description 'Service plan for main function app'
+        technology 'Function App'
+        style {
+          icon azure:app-service-plans
+        }
+      }
+
+      myaServiceBusFuncServicePlan = component 'Service Bus Function Service Plan' {
+        description 'Service plan for Service Bus function'
+        technology 'Function App'
+        style {
+          icon azure:app-service-plans
+        }
+      }
+
+      myaHealthFuncServicePlan = component 'Health Function Service Plan' {
+        description 'Service plan for health function'
+        technology 'Function App'
+        style {
+          icon azure:app-service-plans
+        }
+      }
+
+      myaTimerFuncServicePlan = component 'Timer Function Service Plan' {
+        description 'Service plan for timer function'
+        technology 'Function App'
+        style {
+          icon azure:app-service-plans
+        }
+      }
+
+      // Container Apps
+      myaContainerEnvironment = component 'Container Apps Environment' {
+        description 'Managed environment for container apps'
+        style {
+          icon azure:container-instances
+        }
+      }
+
+      myaOpenTelemetry = component 'OpenTelemetry Collector' {
+        description 'Distributed tracing and telemetry collection'
+        technology 'Container App'
+        style {
+          icon azure:container-instances
+        }
+      }
+    }
+
+    // User Interactions
+    citizen -> myaFrontDoor 'accesses to manage appointments via HTTPS'
+    
+    // Front Door Routes
+    myaFrontDoor -> myaWebApp 'routes traffic to web application'
+    
+    // Web Application Flow
+    myaWebApp -> myaCosmosDB 'reads/writes appointment data'
+    myaWebApp -> myaServiceBus 'publishes appointment events'
+    myaWebApp -> myaAppConfig 'retrieves configuration'
+    myaWebApp -> myaAppInsights 'sends telemetry'
+    myaWebApp -> nhsBookingSystem 'integrates with booking system'
+    
+    // Function App Flows
+    myaFunc -> myaCosmosDB 'processes appointment data'
+    myaFunc -> myaServiceBus 'consumes messages'
+    myaFunc -> myaFuncStorage 'reads/writes data'
+    myaFunc -> myaAppInsights 'sends telemetry'
+    myaFunc -> myaAppConfig 'retrieves configuration'
+    
+    // Service Bus Function Flow
+    myaServiceBusFunc -> myaServiceBus 'processes messages'
+    myaServiceBusFunc -> myaCosmosDB 'updates appointment data'
+    myaServiceBusFunc -> myaServiceBusFuncStorage 'reads/writes data'
+    myaServiceBusFunc -> myaAppInsights 'sends telemetry'
+    
+    // Health Check Flow
+    myaHealthFunc -> myaCosmosDB 'health checks'
+    myaHealthFunc -> myaServiceBus 'health checks'
+    myaHealthFunc -> myaAppInsights 'sends telemetry'
+    
+    // Timer Function Flow
+    myaTimerFunc -> myaCosmosDB 'scheduled data processing'
+    myaTimerFunc -> myaLeaseStorage 'manages distributed locks'
+    myaTimerFunc -> myaExtractStorage 'stores data extracts'
+    myaTimerFunc -> myaAppInsights 'sends telemetry'
+    
+    // Storage and Configuration
+    myaWebApp -> myaMainStorage 'stores application data'
+    
+    // Monitoring Flow
+    myaAppInsights -> myaLogAnalytics 'sends logs and metrics'
+    myaOpenTelemetry -> myaAppInsights 'sends distributed traces'
+    
+    // Hosting Relationships
+    myaWebAppServicePlan -> myaWebApp 'hosts'
+    myaWebAppServicePlan -> myaWebAppPreview 'hosts preview slot'
+    myaFuncServicePlan -> myaFunc 'hosts'
+    myaFuncServicePlan -> myaFuncPreview 'hosts preview slot'
+    myaServiceBusFuncServicePlan -> myaServiceBusFunc 'hosts'
+    myaServiceBusFuncServicePlan -> myaServiceBusFuncPreview 'hosts preview slot'
+    myaHealthFuncServicePlan -> myaHealthFunc 'hosts'
+    myaHealthFuncServicePlan -> myaHealthFuncPreview 'hosts preview slot'
+    myaTimerFuncServicePlan -> myaTimerFunc 'hosts'
+    myaTimerFuncServicePlan -> myaTimerFuncPreview 'hosts preview slot'
+    myaContainerEnvironment -> myaOpenTelemetry 'hosts'
+  }
+}
+
+views {
+
+  view mya-context of mya {
+    title 'NHS.UK / System Context - Manage Your Appointments'
+    description 'High-level system context showing external dependencies and user interactions'
+
+    include citizen, mya, myaFrontDoor, myaWebApp, myaCosmosDB, myaServiceBus, nhsBookingSystem, myaAppInsights
+
+    style citizen {
+      color muted
+    }
+
+    autoLayout LeftRight
+  }
+
+  view mya-container of mya {
+    title 'NHS.UK / Container Diagram - Manage Your Appointments'
+    description 'Detailed view of all components and their interactions'
+
+    include citizen, mya.*, nhsBookingSystem
+
+    exclude myaWebAppPreview, myaFuncPreview, myaServiceBusFuncPreview, myaHealthFuncPreview, myaTimerFuncPreview
+
+    autoLayout TopBottom
+  }
+
+  view mya-functions of mya {
+    title 'NHS.UK / Function Apps - Manage Your Appointments'
+    description 'Azure Functions architecture and data flow'
+
+    include myaFunc, myaServiceBusFunc, myaHealthFunc, myaTimerFunc, myaCosmosDB, myaServiceBus, myaFuncStorage, myaServiceBusFuncStorage, myaHealthFuncStorage, myaTimerFuncStorage, myaLeaseStorage, myaExtractStorage, myaAppInsights
+
+    autoLayout TopBottom
+  }
+
+  view mya-infrastructure of mya {
+    title 'NHS.UK / Infrastructure - Manage Your Appointments'
+    description 'Infrastructure components including hosting and monitoring'
+
+    include myaWebAppServicePlan, myaFuncServicePlan, myaServiceBusFuncServicePlan, myaHealthFuncServicePlan, myaTimerFuncServicePlan, myaWebApp, myaFunc, myaServiceBusFunc, myaHealthFunc, myaTimerFunc, myaContainerEnvironment, myaOpenTelemetry, myaAppInsights, myaLogAnalytics, myaFrontDoor
+
+    autoLayout TopBottom
+  }
+
+  view mya-data-flow of mya {
+    title 'NHS.UK / Data Flow - Manage Your Appointments'
+    description 'How appointment data flows through the system'
+
+    include citizen, myaWebApp, myaServiceBus, myaServiceBusFunc, myaTimerFunc, myaCosmosDB, myaExtractStorage, nhsBookingSystem
+
+    autoLayout LeftRight
+  }
+
+}

@@ -1,0 +1,322 @@
+model {
+
+  govNotifyService = system 'GOV.UK Notify' {
+    description 'Government notification service for sending emails and SMS'
+    style {
+      shape browser
+    }
+  }
+
+  pdsFhirAPI = system 'PDS FHIR API' {
+    description 'NHS Personal Demographics Service FHIR API for retrieving patient information'
+    style {
+      shape browser
+    }
+  }
+
+  extend NHSWebsite {
+
+    fynn = system 'Find Your NHS Number' {
+      description 'Service to help citizens find their NHS Number using personal details'
+      
+      // Frontend Components
+      fynnWebApp = component 'FYNN Web Application' {
+        description '.NET Core 8.0 web application hosted on Azure App Service'
+        technology 'ASP.NET Core 8.0'
+        style {
+          icon azure:app-services
+        }
+      }
+
+      fynnWebAppPreview = component 'FYNN Web App Preview Slot' {
+        description 'Preview deployment slot for testing'
+        technology 'ASP.NET Core 8.0'
+        style {
+          icon azure:app-services
+        }
+      }
+
+      // Backend API Components
+      fynnPDSApp = component 'PDS Integration Service' {
+        description 'Service for integrating with NHS Personal Demographics Service'
+        technology 'ASP.NET Core'
+        style {
+          icon azure:app-services
+        }
+      }
+
+      fynnPDSAppPreview = component 'PDS Service Preview Slot' {
+        description 'Preview slot for PDS integration service'
+        technology 'ASP.NET Core'
+        style {
+          icon azure:app-services
+        }
+      }
+
+      // Notification Components
+      fynnNotifyApp = component 'Notification Web Service' {
+        description 'Web service for managing GOV.UK Notify integration'
+        technology 'ASP.NET Core'
+        style {
+          icon azure:app-services
+        }
+      }
+
+      fynnNotifyAppPreview = component 'Notification Service Preview Slot' {
+        description 'Preview slot for notification service'
+        technology 'ASP.NET Core'
+        style {
+          icon azure:app-services
+        }
+      }
+
+      fynnNotifyFunc = component 'Notification Processing Function' {
+        description 'Azure Function for processing notification requests'
+        technology 'Azure Functions'
+        style {
+          icon azure:function-apps
+        }
+      }
+
+      // Infrastructure Components
+      fynnFrontDoor = component 'Azure Front Door' {
+        description 'Global CDN and application delivery network providing SSL termination, WAF, and routing'
+        style {
+          shape browser
+        }
+      }
+
+      // Storage Components
+      fynnStorage = component 'Main Storage Account' {
+        description 'Azure Storage for application data and function storage'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+      fynnCastStorage = component 'Cast Storage Account' {
+        description 'Storage account for application-specific data'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+      fynnTerraformStorage = component 'Terraform State Storage' {
+        description 'Storage account for Terraform state files'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+      // Key Vault
+      fynnKeyVault = component 'Key Vault' {
+        description 'Secure storage for secrets, API keys, and certificates'
+        style {
+          icon azure:key-vaults
+        }
+      }
+
+      // Application Insights
+      fynnAppInsights = component 'Application Insights' {
+        description 'Application performance monitoring and telemetry'
+        style {
+          icon azure:application-insights
+        }
+      }
+
+      // App Service Plans
+      fynnASP = component 'Frontend App Service Plan' {
+        description 'Premium V3 App Service Plan for main web application'
+        technology 'Premium0V3'
+        style {
+          icon azure:app-service-plans
+        }
+      }
+
+      fynnFuncASP = component 'Function App Service Plan' {
+        description 'App Service Plan for notification functions'
+        style {
+          icon azure:app-service-plans
+        }
+      }
+
+      fynnPDSASP = component 'PDS App Service Plan' {
+        description 'App Service Plan for PDS integration service'
+        style {
+          icon azure:app-service-plans
+        }
+      }
+
+      fynnNotifyASP = component 'Notify App Service Plan' {
+        description 'App Service Plan for notification service'
+        style {
+          icon azure:app-service-plans
+        }
+      }
+
+      // Managed Identities
+      fynnAppIdentity = component 'Web App Managed Identity' {
+        description 'User-assigned managed identity for web application'
+        style {
+          icon azure:managed-identities
+        }
+      }
+
+      fynnNotifyFuncIdentity = component 'Function Managed Identity' {
+        description 'User-assigned managed identity for notification function'
+        style {
+          icon azure:managed-identities
+        }
+      }
+
+      fynnPDSIdentity = component 'PDS Service Managed Identity' {
+        description 'User-assigned managed identity for PDS integration'
+        style {
+          icon azure:managed-identities
+        }
+      }
+
+      fynnNotifyIdentity = component 'Notify Service Managed Identity' {
+        description 'User-assigned managed identity for notification service'
+        style {
+          icon azure:managed-identities
+        }
+      }
+
+      fynnTerraformIdentity = component 'Terraform Managed Identity' {
+        description 'User-assigned managed identity for Terraform operations'
+        style {
+          icon azure:managed-identities
+        }
+      }
+
+      // Load Testing
+      fynnLoadTest = component 'Azure Load Testing' {
+        description 'Load testing service for performance validation'
+        style {
+          icon azure:load-testing
+        }
+      }
+
+      // Web Tests
+      fynnWebTestWA = component 'Web Test - Web App' {
+        description 'Availability test for web application'
+        style {
+          icon azure:application-insights
+        }
+      }
+
+      fynnWebTestFunc = component 'Web Test - Function' {
+        description 'Availability test for notification function'
+        style {
+          icon azure:application-insights
+        }
+      }
+    }
+
+    // External User Interactions
+    citizen -> fynnFrontDoor 'Accesses service via HTTPS to find NHS Number'
+    
+    // Front Door Routing
+    fynnFrontDoor -> fynnWebApp 'Routes traffic to web application'
+    
+    // Web Application Flows
+    fynnWebApp -> fynnPDSApp 'Queries patient details via HTTPS'
+    fynnWebApp -> fynnNotifyApp 'Requests notification delivery via HTTPS'
+    fynnWebApp -> fynnAppInsights 'Sends telemetry and logs'
+    fynnWebApp -> fynnKeyVault 'Retrieves secrets and configuration'
+    
+    // PDS Integration Flow
+    fynnPDSApp -> pdsFhirAPI 'Queries patient demographics via FHIR API'
+    fynnPDSApp -> fynnAppInsights 'Sends telemetry'
+    fynnPDSApp -> fynnKeyVault 'Retrieves API credentials'
+    
+    // Notification Flow
+    fynnNotifyApp -> fynnNotifyFunc 'Triggers notification processing'
+    fynnNotifyFunc -> govNotifyService 'Sends email/SMS via GOV.UK Notify API'
+    fynnNotifyFunc -> fynnAppInsights 'Sends telemetry'
+    fynnNotifyFunc -> fynnStorage 'Reads/writes notification queue data'
+    fynnNotifyFunc -> fynnKeyVault 'Retrieves GOV.UK Notify API key'
+    
+    // Storage Dependencies
+    fynnWebApp -> fynnStorage 'Stores session and application data'
+    fynnNotifyApp -> fynnCastStorage 'Stores notification state'
+    
+    // Identity Management
+    fynnWebApp -> fynnAppIdentity 'Uses for authentication'
+    fynnPDSApp -> fynnPDSIdentity 'Uses for authentication'
+    fynnNotifyApp -> fynnNotifyIdentity 'Uses for authentication'
+    fynnNotifyFunc -> fynnNotifyFuncIdentity 'Uses for authentication'
+    
+    // Hosting Relationships
+    fynnASP -> fynnWebApp 'Hosts'
+    fynnASP -> fynnWebAppPreview 'Hosts preview slot'
+    fynnPDSASP -> fynnPDSApp 'Hosts'
+    fynnPDSASP -> fynnPDSAppPreview 'Hosts preview slot'
+    fynnNotifyASP -> fynnNotifyApp 'Hosts'
+    fynnNotifyASP -> fynnNotifyAppPreview 'Hosts preview slot'
+    fynnFuncASP -> fynnNotifyFunc 'Hosts'
+    
+    // Monitoring and Testing
+    fynnWebTestWA -> fynnWebApp 'Monitors availability'
+    fynnWebTestFunc -> fynnNotifyFunc 'Monitors availability'
+    fynnLoadTest -> fynnFrontDoor 'Performance tests'
+    
+    // All components send telemetry
+    fynnNotifyApp -> fynnAppInsights 'Sends telemetry'
+  }
+}
+
+views {
+
+  view fynn-system-context of fynn {
+    title 'NHS.UK / System Context - Find Your NHS Number'
+    description 'High-level system context showing external dependencies and user interactions'
+
+    include citizen, fynn, fynnFrontDoor, fynnWebApp, fynnPDSApp, fynnNotifyApp, fynnNotifyFunc, govNotifyService, pdsFhirAPI, fynnAppInsights, fynnKeyVault
+
+    autoLayout LeftRight
+  }
+
+  view fynn-container of fynn {
+    title 'NHS.UK / Container Diagram - Find Your NHS Number'
+    description 'Detailed view of all components and their interactions within the FYNN service'
+
+    include citizen, fynn.*, govNotifyService, pdsFhirAPI
+
+    exclude fynnLoadTest, fynnWebTestWA, fynnWebTestFunc, fynnWebAppPreview, fynnPDSAppPreview, fynnNotifyAppPreview, fynnTerraformStorage, fynnTerraformIdentity
+
+    autoLayout TopBottom
+  }
+
+  view fynn-infrastructure of fynn {
+    title 'NHS.UK / Infrastructure - Find Your NHS Number'
+    description 'Infrastructure components including App Service Plans, Storage, and Identity'
+
+    include fynnASP, fynnFuncASP, fynnPDSASP, fynnNotifyASP, fynnWebApp, fynnPDSApp, fynnNotifyApp, fynnNotifyFunc, fynnStorage, fynnCastStorage, fynnKeyVault, fynnAppInsights, fynnAppIdentity, fynnNotifyFuncIdentity, fynnPDSIdentity, fynnNotifyIdentity, fynnFrontDoor
+
+    autoLayout TopBottom
+  }
+
+  view fynn-notification-flow of fynn {
+    title 'NHS.UK / Notification Flow - Find Your NHS Number'
+    description 'Flow showing how notifications are processed and sent to citizens'
+
+    include citizen, fynnWebApp, fynnNotifyApp, fynnNotifyFunc, fynnNotifyFuncIdentity, fynnStorage, fynnCastStorage, fynnKeyVault, fynnAppInsights, govNotifyService
+
+    autoLayout LeftRight
+  }
+
+  view fynn-pds-integration of fynn {
+    title 'NHS.UK / PDS Integration - Find Your NHS Number'
+    description 'Integration with NHS Personal Demographics Service for patient lookup'
+
+    include fynnWebApp, fynnPDSApp, fynnPDSIdentity, pdsFhirAPI, fynnKeyVault, fynnAppInsights
+
+    autoLayout LeftRight
+  }
+
+}

@@ -30,6 +30,24 @@ deployment {
       zone find-a-service {
         instanceOf NHSWebsite.find-a-service-ui
       }
+      zone find-your-nhs-number {
+        instanceOf NHSWebsite.fynn.fynnWebApp
+        instanceOf NHSWebsite.fynn.fynnWebAppPreview
+        instanceOf NHSWebsite.fynn.fynnPDSApp
+        instanceOf NHSWebsite.fynn.fynnPDSAppPreview
+        instanceOf NHSWebsite.fynn.fynnNotifyApp
+        instanceOf NHSWebsite.fynn.fynnNotifyAppPreview
+        instanceOf NHSWebsite.fynn.fynnNotifyFunc
+        instanceOf NHSWebsite.fynn.fynnFrontDoor
+        instanceOf NHSWebsite.fynn.fynnStorage
+        instanceOf NHSWebsite.fynn.fynnCastStorage
+        instanceOf NHSWebsite.fynn.fynnTerraformStorage
+        instanceOf NHSWebsite.fynn.fynnKeyVault
+        instanceOf NHSWebsite.fynn.fynnAppInsights
+        instanceOf NHSWebsite.fynn.fynnASP
+        instanceOf NHSWebsite.fynn.fynnFuncASP
+        instanceOf NHSWebsite.fynn.fynnPDSASP
+      }
       zone site-search {
         instanceOf NHSWebsite.site-search-ui
         instanceOf NHSWebsite.api
