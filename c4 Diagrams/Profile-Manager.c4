@@ -1,0 +1,333 @@
+model {
+
+  extend NHSWebsite {
+
+    Profile-Manager = system 'Profile Manager' {
+      description 'NHS Profile Manager - Allows NHS organisations to edit and manage their profiles, services, and opening times on NHS.UK'
+
+      // Frontend & API
+      nhsukpmgrdpproduks = component 'nhsukpmgrdpproduks' {
+        description 'Data Protection Storage Account - Stores encryption keys for data protection in multi-region setup'
+        technology 'Azure Storage v2 / Static Website'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+
+      Failure_Anomalies___nhsuk_pmgrfunc_ai_prod_uks = component 'Failure Anomalies - nhsuk-pmgrfunc-ai-prod-uks' {
+        description 'microsoft.alertsmanagement/smartDetectorAlertRules in global'
+        technology 'None'
+      }
+
+
+      nhsukpmgrkvproduks = component 'nhsukpmgrkvproduks' {
+        description 'Microsoft.KeyVault/vaults in uksouth'
+        technology 'None'
+        style {
+          icon azure:key-vaults
+        }
+      }
+
+
+      pmgrtfproduks = component 'pmgrtfproduks' {
+        description 'Terraform State Storage - Stores Terraform state files for infrastructure as code'
+        technology 'Azure Storage v2 / Blob Container'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+
+      nhsuk_pmgr_ai_prod_uks = component 'nhsuk-pmgr-ai-prod-uks' {
+        description 'Microsoft.Insights/components in uksouth'
+        technology 'web'
+        style {
+          icon azure:application-insights
+        }
+      }
+
+
+      nhsuk_pmgrfunc_ai_prod_uks = component 'nhsuk-pmgrfunc-ai-prod-uks' {
+        description 'Microsoft.Insights/components in uksouth'
+        technology 'other'
+        style {
+          icon azure:application-insights
+        }
+      }
+
+
+      nhsukpmgrproduks = component 'nhsukpmgrproduks' {
+        description 'Primary Storage Account - Stores profile data, blobs, and function app storage'
+        technology 'Azure Storage v2 / Standard LRS'
+        style {
+          icon azure:storage-accounts
+          shape storage
+        }
+      }
+
+
+      nhsuk_pmgr_monitor_prod_uks_failure_anomalies = component 'nhsuk-pmgr-monitor-prod-uks-failure_anomalies' {
+        description 'microsoft.alertsManagement/smartDetectorAlertRules in global'
+        technology 'None'
+      }
+
+
+      nhsuk_pmgr_config_prod_uks = component 'nhsuk-pmgr-config-prod-uks' {
+        description 'Azure App Configuration - Stores feature flags and application configuration with refresh support'
+        technology 'Azure App Configuration'
+        style {
+          icon azure:app-configuration
+        }
+      }
+
+
+      nhsuk_pmgr_fd_prod_uks = component 'nhsuk-pmgr-fd-prod-uks' {
+        description 'Microsoft.Cdn/profiles in global'
+        technology 'frontdoor'
+        style {
+          icon azure:cdn-profiles
+        }
+      }
+
+
+      nhsuk_pmgr_func_prod_uks = component 'nhsuk-pmgr-func-prod-uks' {
+        description 'Automation Testing API - Function app for test data management and user permission management'
+        technology '.NET 8.0 Isolated / Azure Functions'
+        style {
+          icon azure:app-services
+        }
+      }
+
+
+      nhsuk_pmgr_fd_prod_uks_nhsuk_pmgr_fd_prod_uks_endpoint = component 'nhsuk-pmgr-fd-prod-uks/nhsuk-pmgr-fd-prod-uks-endpoint' {
+        description 'Microsoft.Cdn/profiles/afdendpoints in global'
+        technology 'None'
+      }
+
+
+      nhsuk_pmgr_app_prod_uks = component 'nhsuk-pmgr-app-prod-uks' {
+        description '.NET Core web application for NHS Profile Editor - allows organisations to edit profiles, services, opening times, contacts and facilities'
+        technology '.NET 8.0 / ASP.NET Core MVC'
+        style {
+          icon azure:app-services
+        }
+      }
+
+
+      nhsuk_pmgr_app_prod_uks_staging = component 'nhsuk-pmgr-app-prod-uks/staging' {
+        description 'Microsoft.Web/sites/slots in uksouth'
+        technology 'app'
+      }
+
+
+      nhsuk_pmgr_scale_prod_uks = component 'nhsuk-pmgr-scale-prod-uks' {
+        description 'Microsoft.Insights/autoscalesettings in uksouth'
+        technology 'None'
+      }
+
+
+      nhsuk_pmgr_plan_prod_uks = component 'nhsuk-pmgr-plan-prod-uks' {
+        description 'Microsoft.Web/serverFarms in uksouth'
+        technology 'app'
+      }
+
+
+      nhsuk_pmgr_log_prod_uks = component 'nhsuk-pmgr-log-prod-uks' {
+        description 'Microsoft.OperationalInsights/workspaces in uksouth'
+        technology 'None'
+        style {
+          icon azure:log-analytics-workspaces
+        }
+      }
+
+
+      nhsukpmgrdpproduks_5bacc5d8_89d6_4cc4_9780_4ecc3e65a24a = component 'nhsukpmgrdpproduks-5bacc5d8-89d6-4cc4-9780-4ecc3e65a24a' {
+        description 'Microsoft.EventGrid/systemTopics in uksouth'
+        technology 'None'
+      }
+
+
+      nhsukpmgrproduks_5ddf1fc6_14e9_4b91_a07a_e0953828f0e2 = component 'nhsukpmgrproduks-5ddf1fc6-14e9-4b91-a07a-e0953828f0e2' {
+        description 'Microsoft.EventGrid/systemTopics in uksouth'
+        technology 'None'
+      }
+
+
+      pmgrtfproduks_a610b35c_7204_4eab_9ac8_553279bfe8cb = component 'pmgrtfproduks-a610b35c-7204-4eab-9ac8-553279bfe8cb' {
+        description 'Microsoft.EventGrid/systemTopics in uksouth'
+        technology 'None'
+      }
+
+
+      nhsuk_pmgr_sb_prod_uks = component 'nhsuk-pmgr-sb-prod-uks' {
+        description 'Service Bus Namespace - Message queues for async processing: nhsukservicebus, uecservicebus, uecodscodes, inserttempchanges, serviceopeningtimes'
+        technology 'Azure Service Bus / Queues'
+        style {
+          icon azure:azure-service-bus
+          shape queue
+        }
+      }
+
+
+      nhsuk_serviceapifunc_ai_prod_uks = component 'nhsuk-serviceapifunc-ai-prod-uks' {
+        description 'Microsoft.Insights/components in uksouth'
+        technology 'other'
+        style {
+          icon azure:application-insights
+        }
+      }
+
+
+      nhsuk_serviceapifunc_plan_prod_uks = component 'nhsuk-serviceapifunc-plan-prod-uks' {
+        description 'Microsoft.Web/serverFarms in uksouth'
+        technology 'app'
+      }
+
+
+      nhsuk_serviceapi_func_prod_uks = component 'nhsuk-serviceapi-func-prod-uks' {
+        description 'Service Profile API - REST API for managing profiles, services, opening times, facilities and contacts. Publishes changes to Search Index and UEC services'
+        technology '.NET 8.0 Isolated / Azure Functions / HTTP Triggers'
+        style {
+          icon azure:app-services
+        }
+      }
+
+
+      Failure_Anomalies___nhsuk_serviceapifunc_ai_prod_uks = component 'Failure Anomalies - nhsuk-serviceapifunc-ai-prod-uks' {
+        description 'microsoft.alertsmanagement/smartDetectorAlertRules in global'
+        technology 'None'
+      }
+
+
+      nhsuk_pmgr_alert_la_prod_uks = component 'nhsuk-pmgr-alert-la-prod-uks' {
+        description 'Logic App - Workflow for alert notifications with Key Vault connector'
+        technology 'Azure Logic Apps'
+        style {
+          icon azure:logic-apps
+        }
+      }
+
+
+      keyvault = component 'keyvault' {
+        description 'API Connection for Logic App to access Key Vault'
+        technology 'Azure API Connection / Managed Identity'
+      }
+
+      // External Dependencies (referenced in code but not in this resource group)
+      sqlDatabase = component 'SQL Database' {
+        description 'Azure SQL Database - OrganisationProfile and MembershipDatabase (hosted externally)'
+        technology 'Azure SQL Database'
+        style {
+          icon azure:azure-sql
+          shape storage
+        }
+      }
+
+      cosmosDb = component 'Cosmos DB' {
+        description 'Cosmos DB - Caching layer for control lists and service data'
+        technology 'Azure Cosmos DB'
+        style {
+          icon azure:cosmos-db
+          shape storage
+        }
+      }
+
+      apim = component 'API Management' {
+        description 'Azure API Management - Routes API calls and manages subscriptions (internal-services, profile-editors products)'
+        technology 'Azure APIM'
+        style {
+          icon azure:api-management
+        }
+      }
+
+    }
+
+    // User interactions
+    citizen -> Profile-Manager 'manages NHS organisation profiles'
+    
+    // Front Door to App Service
+    Profile-Manager.nhsuk_pmgr_fd_prod_uks -> Profile-Manager.nhsuk_pmgr_app_prod_uks 'routes HTTPS traffic to'
+    
+    // Web App Service dependencies
+    Profile-Manager.nhsuk_pmgr_app_prod_uks -> Profile-Manager.nhsuk_pmgr_config_prod_uks 'reads feature flags and configuration from'
+    Profile-Manager.nhsuk_pmgr_app_prod_uks -> Profile-Manager.nhsukpmgrkvproduks 'retrieves connection strings and secrets from'
+    Profile-Manager.nhsuk_pmgr_app_prod_uks -> Profile-Manager.sqlDatabase 'reads and writes profile data to'
+    Profile-Manager.nhsuk_pmgr_app_prod_uks -> Profile-Manager.nhsuk_serviceapi_func_prod_uks 'calls API endpoints on'
+    
+    // Service API Function App (main API for profile operations)
+    Profile-Manager.nhsuk_serviceapi_func_prod_uks -> Profile-Manager.sqlDatabase 'queries and updates profile data in'
+    Profile-Manager.nhsuk_serviceapi_func_prod_uks -> Profile-Manager.nhsukpmgrkvproduks 'retrieves secrets from'
+    Profile-Manager.nhsuk_serviceapi_func_prod_uks -> Profile-Manager.cosmosDb 'caches control lists in'
+    Profile-Manager.nhsuk_serviceapi_func_prod_uks -> Profile-Manager.nhsuk_pmgr_sb_prod_uks 'publishes profile changes to (nhsukservicebus, uecservicebus queues)'
+    Profile-Manager.nhsuk_serviceapi_func_prod_uks -> Profile-Manager.nhsuk_pmgr_config_prod_uks 'reads feature flags from'
+    
+    // Automation Testing Function App
+    Profile-Manager.nhsuk_pmgr_func_prod_uks -> Profile-Manager.sqlDatabase 'manages test data in'
+    Profile-Manager.nhsuk_pmgr_func_prod_uks -> Profile-Manager.nhsukpmgrkvproduks 'retrieves secrets from'
+    Profile-Manager.nhsuk_pmgr_func_prod_uks -> Profile-Manager.nhsukpmgrproduks 'stores test artifacts in'
+    
+    // API Management integration
+    Profile-Manager.apim -> Profile-Manager.nhsuk_serviceapi_func_prod_uks 'proxies API requests to'
+    
+    // Logic App for alerts
+    Profile-Manager.nhsuk_pmgr_alert_la_prod_uks -> Profile-Manager.nhsukpmgrkvproduks 'accesses via keyvault connection'
+    
+    // Monitoring and observability
+    Profile-Manager.nhsuk_pmgr_app_prod_uks -> Profile-Manager.nhsuk_pmgr_ai_prod_uks 'sends telemetry to'
+    Profile-Manager.nhsuk_pmgr_func_prod_uks -> Profile-Manager.nhsuk_pmgrfunc_ai_prod_uks 'sends telemetry to'
+    Profile-Manager.nhsuk_serviceapi_func_prod_uks -> Profile-Manager.nhsuk_serviceapifunc_ai_prod_uks 'sends telemetry to'
+    Profile-Manager.nhsuk_pmgr_ai_prod_uks -> Profile-Manager.nhsuk_pmgr_log_prod_uks 'streams logs to'
+    Profile-Manager.nhsuk_pmgrfunc_ai_prod_uks -> Profile-Manager.nhsuk_pmgr_log_prod_uks 'streams logs to'
+    Profile-Manager.nhsuk_serviceapifunc_ai_prod_uks -> Profile-Manager.nhsuk_pmgr_log_prod_uks 'streams logs to'
+
+  }
+}
+
+views {
+
+  view ProfileManager_context of Profile-Manager {
+    title 'NHS.UK / System Context - Profile Manager'
+    description 'High-level system context for Profile Manager'
+
+    include *
+
+    style citizen {
+      color muted
+    }
+
+    autoLayout LeftRight
+  }
+
+  view ProfileManager_container of Profile-Manager {
+    title 'NHS.UK / Container Diagram - Profile Manager'
+    description 'Detailed view of all components within Profile Manager'
+
+    include citizen, Profile-Manager.*
+
+    autoLayout TopBottom
+  }
+
+  view ProfileManager_infrastructure of Profile-Manager {
+    title 'NHS.UK / Infrastructure - Profile Manager'
+    description 'Core infrastructure and data flow'
+
+    include citizen
+    include Profile-Manager.nhsuk_pmgr_fd_prod_uks
+    include Profile-Manager.nhsuk_pmgr_app_prod_uks
+    include Profile-Manager.nhsuk_pmgr_func_prod_uks
+    include Profile-Manager.nhsuk_serviceapi_func_prod_uks
+    include Profile-Manager.nhsuk_pmgr_sb_prod_uks
+    include Profile-Manager.nhsukpmgrproduks
+    include Profile-Manager.nhsukpmgrkvproduks
+    include Profile-Manager.nhsuk_pmgr_config_prod_uks
+    include Profile-Manager.nhsuk_pmgr_ai_prod_uks
+    include Profile-Manager.nhsuk_pmgrfunc_ai_prod_uks
+    include Profile-Manager.nhsuk_serviceapifunc_ai_prod_uks
+
+    autoLayout TopBottom
+  }
+
+}
